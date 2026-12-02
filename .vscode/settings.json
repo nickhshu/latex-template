@@ -101,6 +101,7 @@
         "latexindent",
         "latexmk",
         "latexmkrc",
+        "latexpand",
         "libexec",
         "manualtheorem",
         "mathit",
