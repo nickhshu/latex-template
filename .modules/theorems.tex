@@ -67,16 +67,16 @@
 }{\popQED\endexample}
 
 % The `manualtheorem` environment allows for manually specifying the theorem
-% number
-\newenvironment{manualtheorem}[1]{
-    \vspace{\topsep}
-    \noindent
-    \textbf{#1.}\hspace{0.5em}
-    \begingroup
-    \itshape
+% header, e.g., `\begin{manualtheorem}{Proposition 1}`. It is typeset in the
+% same style as `theorem`.
+\theoremstyle{\theoremTheoremStyle}
+\newcommand{\manualtheorem@name}{}
+\newtheorem*{manualtheorem@inner}{\manualtheorem@name}
+\newenvironment{manualtheorem}[1]{%
+    \renewcommand{\manualtheorem@name}{#1}%
+    \begin{manualtheorem@inner}%
 }{%
-    \endgroup
-    \vspace{\topsep}
+    \end{manualtheorem@inner}%
 }
 
 % -----------------------------------------------------------------------------
