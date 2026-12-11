@@ -29,7 +29,13 @@
 
 \newcommand{\e}{\mathrm{e}}
 \newcommand{\ii}{\mathrm{i}}
-\newcommand{\ppi}{\mathrm{\pi}}
+
+\ifluatex
+    \newcommand{\ppi}{\mathrm{\pi}}
+\else
+    % Use `\uppi` from `upgreek` (loaded in `fonts.tex`)
+    \newcommand{\ppi}{\uppi}
+\fi
 
 \newcommand{\bmid}{\mathbin{\mid}}
 
