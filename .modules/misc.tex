@@ -78,15 +78,23 @@
 \usepackage[maxlevel=4]{csquotes}
 % Load before `biblatex-chicago`
 
-% Commas between consecutive footnotes
-\AtEndPreamble{
-    % Postpone until `hyperref` is loaded at the end of the preamble
-    \let\oldFootnote\footnote
-    \newcommand\nextToken\relax
-    \renewcommand\footnote[1]{\oldFootnote{#1}\futurelet\nextToken\isFootnote}
-    \newcommand\isFootnote{\ifx\footnote\nextToken\textsuperscript{,}\fi}
+% Commas between consecutive footnotes.
+\protected\def\footnote@wrapper#1#{\footnote@wrapper@i{#1}}
+% The wrapper grabs everything up to the opening brace of the footnote text, so
+% optional arguments (and overlay specifications in Beamer) are passed on to
+% the original `\footnote`.
+\long\def\footnote@wrapper@i#1#2{%
+    \footnote@original#1{#2}\futurelet\footnote@next\footnote@comma
 }
-% From <https://tex.stackexchange.com/a/62091>.
+\newcommand{\footnote@comma}{%
+    \ifx\footnote\footnote@next\textsuperscript{,}\fi
+}
+% Postpone so that the final definition of `\footnote` is wrapped
+\AtEndPreamble{
+    \NewCommandCopy{\footnote@original}{\footnote}
+    \let\footnote\footnote@wrapper
+}
+% Modified from <https://tex.stackexchange.com/a/62091>.
 
 % -----------------------------------------------------------------------------
 % URLs
