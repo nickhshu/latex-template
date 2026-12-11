@@ -23,8 +23,8 @@
 % See <https://texfaq.org/FAQ-seccntfmt>.
 
 % Also update `hyperref` bookmarks
+% Postpone until after `hyperref` is loaded at the end of this file
 \AtEndPreamble{
-    % Postpone until after `hyperref` is loaded at the end of this file
     \renewcommand\Hy@numberline[1]{#1. }
 }
 % From <https://tex.stackexchange.com/a/557745>.
