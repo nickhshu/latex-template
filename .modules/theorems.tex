@@ -24,19 +24,17 @@
 
 % Two helper commands
 \newcommand{\newTheoremWithOwnCounter}[2]{
-    % `#1` is both the environment name and the lowercase reference name
-    % `#2` is the capitalized reference name
+    % `#1` is both the environment name and the reference type
+    % `#2` is the theorem header
     \newtheorem{#1}{#2}
     \newtheorem*{#1*}{#2}
-    \zcRefTypeSetup{#1}{name-sg=#1,Name-sg=#2,name-pl=#1s,Name-pl=#2s}
 }
 \newcommand{\newTheoremWithSharedCounter}[3]{%
-    % `#1` is both the environment name and the lowercase reference name
-    % `#2` is the capitalized reference name
+    % `#1` is both the environment name and the reference type
+    % `#2` is the theorem header
     % `#3` is the counter
     \newtheorem{#1}[#3]{#2}
     \newtheorem*{#1*}{#2}
-    \zcRefTypeSetup{#1}{name-sg=#1,Name-sg=#2,name-pl=#1s,Name-pl=#2s}
     \AddToHook{env/#1/begin}{\zcsetup{countertype={#3=#1}}}
 }
 
@@ -56,6 +54,20 @@
 \theoremstyle{\exampleTheoremStyle}
 \newTheoremWithOwnCounter{example}{Example}
 \newTheoremWithOwnCounter{exercise}{Exercise}
+
+% Reference names for the types that `zref-clever` does not know.
+\zcRefTypeSetup{conjecture}{
+    name-sg=conjecture, Name-sg=Conjecture,
+    name-pl=conjectures, Name-pl=Conjectures,
+}
+\zcRefTypeSetup{assumption}{
+    name-sg=assumption, Name-sg=Assumption,
+    name-pl=assumptions, Name-pl=Assumptions,
+}
+\zcRefTypeSetup{claim}{
+    name-sg=claim, Name-sg=Claim,
+    name-pl=claims, Name-pl=Claims,
+}
 
 % -----------------------------------------------------------------------------
 % Special theorem environments
