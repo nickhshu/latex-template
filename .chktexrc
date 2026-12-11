@@ -59,12 +59,9 @@ UserWarn
 
 UserWarnRegex
 {
-    # Use `\bigl` and `\bigr` instead. For example, `\big( \ln x \big)` will
-    # lead to incorrect spacing.
-    \\big[^cgmlr|] # `c` to exempt `\bigcup` and `g` to exempt `\biggl`
-    \\Big[^gmlr|]
-    \\bigg[^mlr|]
-    \\Bigg[^mlr|]
+    # Use `\bigl`, `\bigm`, and `\bigr` instead. Using `\big(` and `\big)`,
+    # etc., will lead to incorrect spacing.
+    \\(big|Big|bigg|Bigg)[^a-zA-Z]
 
     # Use package `csquotes` for quotes. Exempt "\`"
     [^\\]`
