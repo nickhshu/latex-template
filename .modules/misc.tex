@@ -24,7 +24,7 @@
 
 % Also update `hyperref` bookmarks
 \AtEndPreamble{
-    % Postpone until `hyperref` is loaded at the end of the preamble
+    % Postpone until after `hyperref` is loaded at the end of this file
     \renewcommand\Hy@numberline[1]{#1. }
 }
 % From <https://tex.stackexchange.com/a/557745>.
@@ -76,7 +76,7 @@
 
 % Smart quotation marks
 \usepackage[maxlevel=4]{csquotes}
-% Load before `biblatex-chicago'
+% Load before `biblatex-chicago`
 
 % Commas between consecutive footnotes
 \AtEndPreamble{

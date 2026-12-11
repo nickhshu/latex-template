@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 
-# Flatten `default.tex` into a single file `flat.tex` and formats it.
+# Flatten `default.tex` into a single file `flat.tex` and format it.
 
 # Requires latexpand and latexindent (both included in TeX Live).
 
 # Usage: flatten.sh [-i INPUT] [-o OUTPUT] [-c CONFIG]
 #
 # - `INPUT` is the file to flatten. Defaults to `default.tex` in the same
-#   directory as this script).
+#   directory as this script.
 # - `OUTPUT` is the file to generate, which will be overwritten if it already
 #   exists. Defaults to `flat.tex` in the same directory as this script.
-# - `CONFIG` is the latexindent settings file. Defaults to`.latexindent.yaml`
+# - `CONFIG` is the latexindent settings file. Defaults to `.latexindent.yaml`
 #   in the parent directory of this script.
 #
 # Relative paths are resolved against the current working directory.
@@ -86,4 +86,4 @@ latexpand --fatal --empty-comments "$input" |
 latexindent -s -g /dev/null -l="$config" -o="$output" "$tmpdir/minimal.tex"
 # - `-s` suppresses terminal output.
 # - `-g /dev/null` prevents latexindent from creating `indent.log`.
-# - `-o` writes the result to the output  file.
+# - `-o` writes the result to the output file.
