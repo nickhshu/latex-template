@@ -62,11 +62,35 @@ lookForAlignDelims:
     alignDoubleBackSlash: 0
   alignedat*:
     alignDoubleBackSlash: 0
+  flalign:
+    alignDoubleBackSlash: 0
+  flalign*:
+    alignDoubleBackSlash: 0
+  split:
+    alignDoubleBackSlash: 0
   cases:
     alignDoubleBackSlash: 0
+  cases*:
+    alignDoubleBackSlash: 0
   dcases:
+    alignDoubleBackSlash: 0
+  dcases*:
+    alignDoubleBackSlash: 0
+  rcases:
+    alignDoubleBackSlash: 0
+  rcases*:
+    alignDoubleBackSlash: 0
+  drcases:
+    alignDoubleBackSlash: 0
+  drcases*:
+    alignDoubleBackSlash: 0
+  array:
     alignDoubleBackSlash: 0
   tabular:
     alignDoubleBackSlash: 0
   tblr:
+    alignDoubleBackSlash: 0
+  longtblr:
+    alignDoubleBackSlash: 0
+  talltblr:
     alignDoubleBackSlash: 0
