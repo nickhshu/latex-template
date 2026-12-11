@@ -57,16 +57,16 @@
 % opposite way.
 
 % Command `\qq` from the `physics` package
-\DeclareDocumentCommand{\qq}{ s m }{
+\NewDocumentCommand{\qq}{ s m }{
     \IfBooleanTF{#1}{}{\quad} \text{#2} \quad
 }
 
 % Make `\overline` and `\underline` shorter so that lines for consecutive
 % letters do not connect
-\DeclareDocumentCommand{\ol}{ m }{
+\NewDocumentCommand{\ol}{ m }{
     {\mspace{1mu}\overline{\mspace{-1mu} #1 \mspace{-1mu}}\mspace{1mu}}
 }
-\DeclareDocumentCommand{\ul}{ m }{
+\NewDocumentCommand{\ul}{ m }{
     {\mspace{1mu}\underline{\mspace{-1mu} #1 \mspace{-1mu}}\mspace{1mu}}
 }
 % Inspired by <https://tex.stackexchange.com/questions/281391/how-to-make-underline-shorter>
@@ -78,8 +78,9 @@
 % A thick space is added after the left brace
 
 % `cases`
-\def\cases{\left\{\def\arraystretch{1.2}\;\hskip-\arraycolsep \array{l@{\quad}l}}
-\def\endcases{\endarray\hskip-\arraycolsep\right.}
+\patchcmd{\env@cases}{\left\lbrace}{\left\lbrace\;}{}{%
+    \PackageWarning{.modules/math.tex}{Failed to patch the cases environment}%
+}
 
 % `dcases`
 \renewcases{dcases}{\quad}{$\m@th\displaystyle##$\hfil}{$\m@th\displaystyle##$\hfil}{\lbrace\;}{.}
